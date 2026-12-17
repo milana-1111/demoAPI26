@@ -1,6 +1,8 @@
 
+using demoAPI.Repositories;
 using demoAPI.Services;
 using Microsoft.EntityFrameworkCore;
+using Swashbuckle;
 
 namespace demoAPI
 {
@@ -14,9 +16,9 @@ namespace demoAPI
 
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-            builder.Services.AddOpenApi();
+            builder.Services.AddSwaggerGen();
 
-            //------------------------------------------------------------------------------------
+            //--------------------------регистрация контекста БД----------------------------------
             builder.Services.AddDbContext<AppDbContect>();
             var conString = builder.Configuration.GetConnectionString("postgres")
                 ?? throw new InvalidOperationException("Connection string not found.");
@@ -25,12 +27,21 @@ namespace demoAPI
                 options.UseNpgsql(conString));
             //------------------------------------------------------------------------------------
 
+
+            //---------------------- регистрация репозиториев---------------
+            builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+            builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+            //---------------------------------------------------------------
+
+
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
-                app.MapOpenApi();
+                app.UseSwagger();
+                app.UseSwaggerUI();
             }
 
             app.UseHttpsRedirection();
