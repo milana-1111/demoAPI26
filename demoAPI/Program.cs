@@ -2,7 +2,7 @@
 using demoAPI.Repositories;
 using demoAPI.Services;
 using Microsoft.EntityFrameworkCore;
-using Swashbuckle;
+
 
 namespace demoAPI
 {
@@ -16,7 +16,7 @@ namespace demoAPI
 
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-            builder.Services.AddSwaggerGen();
+            
 
             //--------------------------регистрация контекста БД----------------------------------
             builder.Services.AddDbContext<AppDbContect>();
@@ -33,15 +33,17 @@ namespace demoAPI
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
             //---------------------------------------------------------------
 
-
+            builder.Services.AddOpenApi();
 
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
-            {
-                app.UseSwagger();
-                app.UseSwaggerUI();
+                app.MapOpenApi();
+                app.UseSwaggerUI(options =>
+                {
+                    options.SwaggerEndpoint("/openapi/v1.json", "v1");
+                });
             }
 
             app.UseHttpsRedirection();
