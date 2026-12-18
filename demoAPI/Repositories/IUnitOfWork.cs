@@ -7,6 +7,6 @@ namespace demoAPI.Repositories
         IRepository<Product> Products { get; }
         IRepository<Category> Categories { get; }
         IRepository<CartItem> CartItems { get; }
-        Task<int> SaveChangesAsync();
+        Task SaveChangesAsync();
     }
 }

@@ -6,7 +6,7 @@
         Task<T?> GetByIdAsync(int id);
 
         //получение всех сущностей
-        Task<IReadOnlyList<T>> GetAllAsync();
+        Task<IEnumerable<T>> GetAllAsync();
 
         //добавление новой сущности
         Task AddAsync(T entity);

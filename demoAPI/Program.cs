@@ -19,7 +19,6 @@ namespace demoAPI
             
 
             //--------------------------регистрация контекста БД----------------------------------
-            builder.Services.AddDbContext<AppDbContect>();
             var conString = builder.Configuration.GetConnectionString("postgres")
                 ?? throw new InvalidOperationException("Connection string not found.");
 
@@ -44,8 +43,7 @@ namespace demoAPI
                 {
                     options.SwaggerEndpoint("/openapi/v1.json", "v1");
                 });
-            }
-
+            
             app.UseHttpsRedirection();
 
             app.UseAuthorization();

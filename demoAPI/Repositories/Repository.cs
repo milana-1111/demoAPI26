@@ -22,7 +22,7 @@ namespace demoAPI.Repositories
             await _context.SaveChangesAsync();
         }
 
-        public async Task<IReadOnlyList<T>> GetAllAsync() => await _set.ToListAsync();
+        public async Task<IEnumerable<T>> GetAllAsync() => await _set.ToListAsync();
 
         public async Task<T?> GetByIdAsync(int id) => await _set.FindAsync(id);
 
