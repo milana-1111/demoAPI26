@@ -2,6 +2,7 @@
 using demoAPI.Repositories;
 using demoAPI.Services;
 using Microsoft.EntityFrameworkCore;
+using demoAPI.Middleware;
 
 
 namespace demoAPI
@@ -35,6 +36,8 @@ namespace demoAPI
             builder.Services.AddOpenApi();
 
             var app = builder.Build();
+
+            app.UseMiddleware<ExceptionMiddleware>();
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
